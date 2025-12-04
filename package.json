@@ -1,0 +1,11 @@
+{
+  "name": "le-parfum-feasibility-study",
+  "version": "1.0.0",
+  "description": "Le Parfum.ai - Automated Fragrance Fulfillment Operations Feasibility Study",
+  "scripts": {
+    "start": "npx serve public",
+    "build": "echo 'Static site - no build required'"
+  },
+  "private": true
+}
+

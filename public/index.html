@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Parfum.ai — Automated Fulfillment Operations Feasibility Study</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: #0a0a0f; color: #e5e7eb; line-height: 1.7; }
+    
+    /* Navigation */
+    .nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(10, 10, 15, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #1f2937; z-index: 100; padding: 12px 24px; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .nav-brand { font-size: 18px; font-weight: 700; color: #fff; }
+    .nav-brand span { color: #10b981; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-link { background: transparent; color: #9ca3af; border: none; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.15s; font-family: 'DM Sans', sans-serif; text-decoration: none; }
+    .nav-link:hover { background: #1f2937; color: #fff; }
+    
+    /* Main content */
+    .main { padding-top: 70px; }
+    
+    /* Document section */
+    .doc-section { max-width: 900px; margin: 0 auto; padding: 60px 24px; }
+    .doc-section h1 { font-family: 'Merriweather', serif; font-size: 32px; color: #fff; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #1f2937; }
+    .doc-section h2 { font-family: 'Merriweather', serif; font-size: 22px; color: #10b981; margin: 40px 0 16px 0; }
+    .doc-section h3 { font-size: 16px; color: #22d3ee; margin: 24px 0 12px 0; font-weight: 600; }
+    .doc-section p { margin-bottom: 16px; color: #d1d5db; }
+    .doc-section ul, .doc-section ol { margin: 0 0 16px 24px; color: #d1d5db; }
+    .doc-section li { margin-bottom: 8px; }
+    .doc-section strong { color: #fff; }
+    
+    /* Tables */
+    .doc-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    .doc-table th { background: #1e3a5f; color: #fff; padding: 12px 16px; text-align: left; font-weight: 600; }
+    .doc-table td { padding: 10px 16px; border-bottom: 1px solid #1f2937; }
+    .doc-table tr:nth-child(even) td { background: rgba(31, 41, 55, 0.3); }
+    .doc-table .highlight { background: rgba(16, 185, 129, 0.15); }
+    
+    /* Hero */
+    .hero { text-align: center; padding: 80px 24px; background: linear-gradient(180deg, #0f172a 0%, #0a0a0f 100%); border-bottom: 1px solid #1f2937; }
+    .hero h1 { font-family: 'Merriweather', serif; font-size: 48px; color: #fff; margin-bottom: 16px; }
+    .hero .subtitle { font-size: 24px; color: #10b981; margin-bottom: 8px; }
+    .hero .meta { color: #6b7280; font-size: 14px; margin-bottom: 40px; }
+    .hero-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+    .hero-stat { text-align: center; }
+    .hero-stat .value { font-size: 36px; font-weight: 700; color: #10b981; font-family: 'JetBrains Mono', monospace; }
+    .hero-stat .label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; }
+    
+    /* Diagram sections */
+    .diagram-section { background: #111318; border-top: 1px solid #1f2937; padding: 60px 24px; }
+    .diagram-container { max-width: 1400px; margin: 0 auto; }
+    .diagram-title { font-family: 'Merriweather', serif; font-size: 28px; color: #fff; margin-bottom: 8px; text-align: center; }
+    .diagram-subtitle { color: #6b7280; font-size: 14px; text-align: center; margin-bottom: 32px; font-family: 'JetBrains Mono', monospace; }
+    
+    /* Callout boxes */
+    .callout { background: #1f2937; border-left: 4px solid #10b981; padding: 16px 20px; margin: 24px 0; border-radius: 0 8px 8px 0; }
+    .callout.warning { border-color: #f59e0b; }
+    .callout.info { border-color: #3b82f6; }
+    
+    /* Print styles */
+    @media print {
+      .nav, .diagram-section { display: none; }
+      .doc-section { padding: 20px; }
+      body { background: #fff; color: #000; }
+      .doc-section h1, .doc-section h2, .doc-section h3 { color: #000; }
+      .doc-section p, .doc-section li { color: #333; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-brand">Le Parfum<span>.ai</span></div>
+      <div class="nav-links">
+        <a href="#executive-summary" class="nav-link">Summary</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#facility" class="nav-link">Facility</a>
+        <a href="#robot-cell" class="nav-link">Robot Cell</a>
+        <a href="#order-server" class="nav-link">Order Server</a>
+        <a href="#capacity" class="nav-link">Capacity</a>
+        <a href="#diagram-floorplan" class="nav-link" style="background: #10b981; color: #fff;">Diagrams ↓</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Le Parfum.ai</h1>
+      <div class="subtitle">Automated Fragrance Fulfillment Operations</div>
+      <div class="meta">Technical Feasibility Study & System Architecture • December 2024</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="value">10,000+</div><div class="label">Orders/Day</div></div>
+        <div class="hero-stat"><div class="value">14,000</div><div class="label">Sq Ft</div></div>
+        <div class="hero-stat"><div class="value">4</div><div class="label">Robot Arms</div></div>
+        <div class="hero-stat"><div class="value">30,000</div><div class="label">Bottles/Day</div></div>
+      </div>
+    </section>
+
+    <!-- Executive Summary -->
+    <section id="executive-summary" class="doc-section">
+      <h1>Executive Summary</h1>
+      <p>This document presents a comprehensive technical design for Le Parfum.ai's automated fragrance fulfillment operation. The proposed system combines robotic pick-and-pack, UV personalization printing, and intelligent batch optimization to achieve high-volume, fully customized order fulfillment.</p>
+      
+      <h2>Key Parameters</h2>
+      <table class="doc-table">
+        <tr><th>Parameter</th><th>Specification</th></tr>
+        <tr><td>Daily Order Capacity</td><td><strong>10,000+ orders</strong></td></tr>
+        <tr><td>Bottles Per Day</td><td>30,000+ (3 per order)</td></tr>
+        <tr><td>Facility Footprint</td><td>14,000 sq ft</td></tr>
+        <tr><td>SKU Count</td><td>100-200 (fragrances × 3 sizes)</td></tr>
+        <tr><td>Robot Arms</td><td>4 collaborative robots on linear rail</td></tr>
+        <tr><td>UV Printers (Bottles)</td><td>4 large-bed printers</td></tr>
+        <tr><td>Box Manufacturing</td><td>MC 92 rigid box machine (in-house)</td></tr>
+        <tr><td>Print Batch Size</td><td>20-30 orders per batch</td></tr>
+        <tr><td>UV Print Cycle Time</td><td>~10 minutes per batch</td></tr>
+      </table>
+
+      <h2>Design Highlights</h2>
+      <ul>
+        <li><strong>Suction-first end effector design:</strong> Optimized for flat bottle caps with gripper-ready infrastructure for future flexibility</li>
+        <li><strong>EVA insert as universal carrier:</strong> Serves as pick jig, print fixture, and final packaging component—eliminating transfer steps</li>
+        <li><strong>Intelligent batch optimization:</strong> Software groups orders by size configuration, carrier, and SLA to maximize printer efficiency</li>
+        <li><strong>Vision QC on every order:</strong> ML-based inspection validates correct bottles, print quality, and packaging before shipping</li>
+        <li><strong>Shift-based scaling:</strong> Volume flexibility achieved through shift duration rather than equipment changes</li>
+      </ul>
+    </section>
+
+    <!-- Process Overview -->
+    <section id="process" class="doc-section">
+      <h1>1. Process Overview</h1>
+      <p>The fulfillment operation consists of six integrated stages, designed for continuous flow from raw fragrance receipt through shipped order.</p>
+
+      <h2>1.1 Process Stages</h2>
+      <ol>
+        <li><strong>Receiving & Bulk Storage:</strong> Diluted fragrance barrels arrive from IFF and are stored in climate-controlled storage with automated barrel tapping stations.</li>
+        <li><strong>Pre-Bottling:</strong> High-speed filling lines (one per bottle size) fill unbranded bottles, cap them, and store in SKU-organized buffer storage (VLMs).</li>
+        <li><strong>Robotic Pick & Pack:</strong> Four robot arms on a 20-meter linear rail pick 3 bottles per order and place directly into EVA inserts.</li>
+        <li><strong>UV Personalization Printing:</strong> Batches of 20-30 inserts (with bottles) enter large-bed UV printers for direct-to-bottle personalization. Boxes printed on parallel line.</li>
+        <li><strong>Assembly & QC:</strong> Printed inserts placed into printed boxes. Vision QC validates every order against specification.</li>
+        <li><strong>Shipping:</strong> Orders sealed, labeled, sorted by carrier, and staged for outbound pickup.</li>
+      </ol>
+
+      <h2>1.2 The EVA Insert Innovation</h2>
+      <p>A key design decision is the use of the EVA insert as a universal carrier throughout the process:</p>
+      <ul>
+        <li><strong>Pick Fixture:</strong> Robots place bottles directly into insert cavities</li>
+        <li><strong>Print Jig:</strong> Insert framework provides precise positioning on UV printer bed</li>
+        <li><strong>Final Packaging:</strong> Insert goes directly into the box—no transfer required</li>
+      </ul>
+      <p>The insert maintains constant external dimensions regardless of bottle size configuration (small, medium, large combinations). This means the printer bed fixture and box dimensions are standardized—only the internal EVA cavity geometry varies.</p>
+    </section>
+
+    <!-- Facility Layout -->
+    <section id="facility" class="doc-section">
+      <h1>2. Facility Layout</h1>
+      <p>The 14,000 square foot facility is organized for linear material flow with minimal backtracking. The layout consists of eight functional zones plus support areas.</p>
+
+      <h2>2.1 Zone Allocation</h2>
+      <table class="doc-table">
+        <tr><th>Zone</th><th>Area</th><th>Function & Equipment</th></tr>
+        <tr><td>Zone 1: Bulk Storage</td><td>2,400 sq ft</td><td>Climate-controlled barrel storage (24 capacity), 3 filling lines, capping stations</td></tr>
+        <tr><td>Zone 2: SKU Buffer</td><td>1,800 sq ft</td><td>4 Vertical Lift Modules (VLMs), 200+ SKU positions, velocity-based slotting</td></tr>
+        <tr><td>Zone 3: Robotic Pick</td><td>2,800 sq ft</td><td>20m linear rail, 4 robot arms, dual-side SKU shelving, EVA insert conveyor</td></tr>
+        <tr><td>Zone 4: Bottle Print</td><td>1,600 sq ft</td><td>4 large-bed UV printers, insert framework fixtures, ventilation</td></tr>
+        <tr><td>Zone 5: Box Making</td><td>2,200 sq ft</td><td>MC 92 rigid box machine, raw material storage, space for future expansion</td></tr>
+        <tr><td>Zone 6: Box Print</td><td>1,000 sq ft</td><td>Large-format UV printer for lid personalization, staging conveyor</td></tr>
+        <tr><td>Zone 7: Assembly/QC</td><td>1,400 sq ft</td><td>Insert-to-box placement, vision QC system, box sealing, label application</td></tr>
+        <tr><td>Zone 8: Shipping</td><td>800 sq ft</td><td>4 carrier sortation lanes, pallet staging, outbound dock</td></tr>
+      </table>
+
+      <h2>2.2 Support Areas</h2>
+      <ul>
+        <li><strong>Rework Station:</strong> Exception handling with manual UV printer access for single-order reprints</li>
+        <li><strong>WIP Buffer Area:</strong> Pre-print batch staging, printed box buffer, insert framework storage</li>
+        <li><strong>Order Server Room:</strong> Centralized control for batch optimization, print file generation, and position tracking</li>
+      </ul>
+    </section>
+
+    <!-- Robot Cell Design -->
+    <section id="robot-cell" class="doc-section">
+      <h1>3. Robot Cell Design</h1>
+      <p>The robotic pick cell is the heart of the operation, responsible for selecting the correct three bottles per order and placing them into EVA inserts for downstream printing and packaging.</p>
+
+      <h2>3.1 Linear Rail Configuration</h2>
+      <p>The cell uses a 20-meter linear rail running through the center, with SKU shelving on both sides. Four robot arms are mounted on the rail with approximately 5-meter spacing, each operating in its own zone.</p>
+
+      <table class="doc-table">
+        <tr><th>Parameter</th><th>Specification</th></tr>
+        <tr><td>Rail Length</td><td>20 meters</td></tr>
+        <tr><td>Cell Width</td><td>6.8 meters</td></tr>
+        <tr><td>Robot Count</td><td>4 collaborative arms</td></tr>
+        <tr><td>Rail Travel Speed</td><td>1.5 m/s operational</td></tr>
+        <tr><td>SKU Capacity</td><td>200-240 positions (dual-sided shelving)</td></tr>
+      </table>
+
+      <h2>3.2 Robot Selection</h2>
+      <p>Collaborative robots are recommended for this application, allowing human workers to safely enter the cell for replenishment without full lockout procedures.</p>
+
+      <table class="doc-table">
+        <tr><th>Model</th><th>Reach</th><th>Payload</th><th>Advantage</th></tr>
+        <tr><td>UR10e</td><td>1300mm</td><td>12.5kg</td><td>Industry standard, large integrator network</td></tr>
+        <tr><td>Fanuc CRX-10iA/L</td><td>1418mm</td><td>10kg</td><td>Longer reach, Fanuc reliability</td></tr>
+      </table>
+
+      <h2>3.3 End Effector: Suction-First Design</h2>
+      <p>Given the flat cap surfaces on all bottle sizes, vacuum suction is the optimal choice for Day One, with gripper infrastructure installed for future flexibility.</p>
+
+      <h3>Suction Specifications</h3>
+      <ul>
+        <li><strong>Cup Type:</strong> Adaptive bellows (2.5 fold) for surface conformity</li>
+        <li><strong>Cup Diameter:</strong> 40-50mm (covers all cap sizes)</li>
+        <li><strong>Vacuum Generator:</strong> Venturi (compressed air powered)</li>
+        <li><strong>Operating Vacuum:</strong> -0.6 to -0.8 bar</li>
+        <li><strong>Lift Capacity:</strong> Up to 2kg per cup</li>
+        <li><strong>Seal Time:</strong> &lt;100ms</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Gripper-Ready Infrastructure:</strong> Both vacuum and pneumatic lines are installed to each robot from Day One. This enables future gripper swap without infrastructure retrofit—only the end effector and robot program need to change.
+      </div>
+
+      <h2>3.4 Cycle Time Analysis</h2>
+      <table class="doc-table">
+        <tr><th>Step</th><th>Time Range</th><th>Average</th></tr>
+        <tr><td>Rail travel to SKU</td><td>1.5-2.5s</td><td>2.0s</td></tr>
+        <tr><td>Vision locate bottle</td><td>0.1s</td><td>0.1s</td></tr>
+        <tr><td>Approach + seal</td><td>0.6-0.8s</td><td>0.7s</td></tr>
+        <tr><td>Vacuum confirm + retract</td><td>0.5s</td><td>0.5s</td></tr>
+        <tr><td>Rail travel to insert</td><td>1.0-2.0s</td><td>1.5s</td></tr>
+        <tr><td>Place + release + verify</td><td>0.7-1.0s</td><td>1.0s</td></tr>
+        <tr class="highlight"><td><strong>TOTAL PER BOTTLE</strong></td><td></td><td><strong>~5.8s</strong></td></tr>
+      </table>
+
+      <h3>Throughput Summary</h3>
+      <table class="doc-table">
+        <tr><th>Metric</th><th>Value</th></tr>
+        <tr><td>Per order (3 bottles)</td><td>~18 seconds</td></tr>
+        <tr><td>Per robot per hour</td><td>~200 orders</td></tr>
+        <tr><td>4 robots combined per hour</td><td><strong>~800 orders</strong></td></tr>
+        <tr class="highlight"><td><strong>Daily capacity @ 16 hours</strong></td><td><strong>~12,800 orders</strong></td></tr>
+      </table>
+
+      <p>This exceeds the UV printer throughput (150 orders/hour per printer × 4 = 600 orders/hour), providing headroom for variability and confirming the UV printer as the pacing constraint.</p>
+    </section>
+
+    <!-- Order Server Architecture -->
+    <section id="order-server" class="doc-section">
+      <h1>4. Order Server Architecture</h1>
+      <p>The order server is the central intelligence coordinating all fulfillment operations. It handles order ingestion, batch optimization, print file generation, and integration with physical systems.</p>
+
+      <h2>4.1 Core Modules</h2>
+      <ol>
+        <li><strong>Order Ingestion Service:</strong> Receives orders from Shopify, HubSpot, direct API, and bulk imports. Validates completeness, reserves inventory, normalizes to standard format.</li>
+        <li><strong>Inventory Manager:</strong> Real-time tracking across buffer storage, WIP, and finished goods. Maintains both logical (committed) and physical (VLM position) inventory.</li>
+        <li><strong>Batch Optimizer:</strong> Groups orders into optimal printer batches balancing efficiency against latency. Core intelligence of the system.</li>
+        <li><strong>Print File Generator:</strong> Creates UV printer files with correct artwork positioned for each bottle and box. Merges customer data with templates.</li>
+        <li><strong>Cell Controller:</strong> Bridges IT and OT. Orchestrates robot pick operations and conveyor movement in real-time via OPC-UA.</li>
+        <li><strong>Vision QC System:</strong> ML-based validation of completed orders. Checks bottles, print quality, packaging. Routes failures to exception handler.</li>
+        <li><strong>Exception Handler:</strong> Manages failure modes and rework routing. Tracks orders through rework, escalates stuck exceptions.</li>
+        <li><strong>Shipping Integration:</strong> Generates labels via ShipStation/EasyPost, creates carrier manifests, updates tracking.</li>
+      </ol>
+
+      <h2>4.2 Batching Algorithm</h2>
+      <p>The batch optimizer groups orders into printer batches of 20-30 orders, balancing multiple constraints:</p>
+
+      <table class="doc-table">
+        <tr><th>Rule</th><th>Weight</th><th>Description</th></tr>
+        <tr><td>SKU Availability</td><td style="color: #ef4444;"><strong>Critical</strong></td><td>All 3 bottles must be in buffer before batch assignment</td></tr>
+        <tr><td>Insert Availability</td><td style="color: #ef4444;"><strong>Critical</strong></td><td>Matching EVA insert configuration must be in stock</td></tr>
+        <tr><td>Ship Date Priority</td><td style="color: #f59e0b;"><strong>High</strong></td><td>Earlier ship-by dates get priority batch assignment</td></tr>
+        <tr><td>Size Homogeneity</td><td style="color: #f59e0b;"><strong>High</strong></td><td>Prefer batches with same bottle size configuration</td></tr>
+        <tr><td>Fill Threshold</td><td style="color: #f59e0b;"><strong>High</strong></td><td>Release batch at 80% full OR oldest order &gt;2hr waiting</td></tr>
+        <tr><td>Carrier Grouping</td><td style="color: #3b82f6;">Medium</td><td>Group by carrier when possible for sortation efficiency</td></tr>
+      </table>
+
+      <h2>4.3 System Performance Targets</h2>
+      <table class="doc-table">
+        <tr><th>Metric</th><th>Target</th></tr>
+        <tr><td>Order to batch assignment</td><td>~2 minutes</td></tr>
+        <tr><td>Print file generation</td><td>&lt;5 seconds per batch</td></tr>
+        <tr><td>Order throughput</td><td>600 orders/hour</td></tr>
+        <tr><td>Order to ship (P95)</td><td>&lt;3 hours</td></tr>
+        <tr><td>System uptime</td><td>99.5%</td></tr>
+      </table>
+    </section>
+
+    <!-- Capacity & Scaling -->
+    <section id="capacity" class="doc-section">
+      <h1>5. Capacity & Scaling Analysis</h1>
+
+      <h2>5.1 Bottleneck Analysis</h2>
+      <p>The UV printer is the pacing constraint for the entire operation. With a 10-minute cycle time per batch of 25 orders:</p>
+
+      <table class="doc-table">
+        <tr><th>Printers</th><th>Orders/Hour</th><th>Orders/Day (16hr)</th></tr>
+        <tr><td>1 printer</td><td>150</td><td>2,400</td></tr>
+        <tr><td>2 printers</td><td>300</td><td>4,800</td></tr>
+        <tr><td>3 printers</td><td>450</td><td>7,200</td></tr>
+        <tr class="highlight"><td><strong>4 printers</strong></td><td><strong>600</strong></td><td><strong>9,600</strong></td></tr>
+      </table>
+
+      <p>To reliably hit 10,000 orders/day, 4 bottle UV printers operating 16+ hours provides the required capacity with some buffer for variability.</p>
+
+      <h2>5.2 Volume Scaling Summary</h2>
+      <p>Volume scaling is achieved primarily through shift duration rather than equipment changes:</p>
+
+      <table class="doc-table">
+        <tr><th>Volume</th><th>Robots</th><th>Bottle UV</th><th>Box Mach</th><th>Hours</th></tr>
+        <tr><td>2,500</td><td>1</td><td>1</td><td>1</td><td>16</td></tr>
+        <tr><td>5,000</td><td>2</td><td>2</td><td>1</td><td>16</td></tr>
+        <tr><td>7,500</td><td>3</td><td>3</td><td>1-2</td><td>16-20</td></tr>
+        <tr class="highlight"><td><strong>10,000</strong></td><td><strong>4</strong></td><td><strong>4</strong></td><td><strong>2</strong></td><td><strong>16-20</strong></td></tr>
+        <tr><td>15,000</td><td>5-6</td><td>5-6</td><td>2-3</td><td>20-24</td></tr>
+        <tr><td>20,000</td><td>7-8</td><td>7-8</td><td>3-4</td><td>24</td></tr>
+      </table>
+    </section>
+
+    <!-- Key Design Decisions -->
+    <section id="decisions" class="doc-section">
+      <h1>6. Key Design Decisions</h1>
+      <p>The following decisions shape the architecture and reflect tradeoffs between flexibility, cost, and throughput:</p>
+
+      <ul>
+        <li><strong>Suction-first, gripper-ready:</strong> Flat bottle caps make suction optimal today. Both vacuum and pneumatic lines installed from Day One, enabling gripper swap if product line evolves to include curved or textured bottles.</li>
+        <li><strong>EVA insert as universal carrier:</strong> Eliminates transfer steps between picking, printing, and boxing. Standardized external dimensions allow fixed tooling despite variable bottle configurations.</li>
+        <li><strong>Collaborative robots:</strong> Allows human replenishment and intervention without cell lockout. Enables hybrid human-assisted operation as volume ramps.</li>
+        <li><strong>In-house box manufacturing:</strong> MC 92 rigid box machine provides control over lead times and customization. Space reserved for second machine as volume grows.</li>
+        <li><strong>Batch-based printing:</strong> 20-30 order batches amortize UV print setup time while keeping order latency reasonable. Intelligent batching maximizes printer utilization.</li>
+        <li><strong>Vision QC on every order:</strong> ML-based inspection catches errors before shipping. Critical for luxury brand positioning where quality failures are unacceptable.</li>
+        <li><strong>Shift-based scaling:</strong> Equipment sized for target volume; throughput adjusted via shift duration. Reduces capital risk while maintaining flexibility.</li>
+      </ul>
+    </section>
+
+    <!-- Next Steps -->
+    <section id="next-steps" class="doc-section">
+      <h1>7. Next Steps</h1>
+      <p>The following activities are required to move from feasibility study to implementation:</p>
+
+      <ol>
+        <li><strong>Equipment vendor shortlist:</strong> Request quotes from robot vendors (Universal Robots, Fanuc), UV printer manufacturers, and box machine suppliers. Include site visit requirements.</li>
+        <li><strong>Capital cost estimate:</strong> Develop detailed CapEx model by volume tier, including equipment, installation, integration, and contingency.</li>
+        <li><strong>Bottle/cap testing:</strong> Send sample bottles to gripper and suction vendors for grip testing with cycle time validation.</li>
+        <li><strong>EVA insert design:</strong> Finalize insert geometry for all bottle configurations. Source prototype quantities for print registration testing.</li>
+        <li><strong>Integration partner selection:</strong> Identify systems integrator for robot cell (rail + robots + vision + conveyor + controls).</li>
+        <li><strong>Software architecture review:</strong> Detail order server API contracts, select technology stack, estimate development timeline.</li>
+        <li><strong>Facility planning:</strong> Confirm 14,000 sq ft space availability, review utilities (power, compressed air, HVAC), plan layout with landlord.</li>
+        <li><strong>Implementation timeline:</strong> Develop phased project plan from equipment procurement through commissioning and ramp-up.</li>
+      </ol>
+    </section>
+
+    <!-- INTERACTIVE DIAGRAMS -->
+    
+    <!-- Floor Plan Diagram -->
+    <section id="diagram-floorplan" class="diagram-section">
+      <div class="diagram-container">
+        <h2 class="diagram-title">Interactive Floor Plan</h2>
+        <p class="diagram-subtitle">Click any zone to view equipment details and process flow</p>
+        <div id="floorplan-root"></div>
+      </div>
+    </section>
+
+    <!-- Robot Cell Diagram -->
+    <section id="diagram-robotcell" class="diagram-section" style="background: #0f1419;">
+      <div class="diagram-container">
+        <h2 class="diagram-title">Robot Cell Design</h2>
+        <p class="diagram-subtitle">20m linear rail • 4× collaborative arms • Suction-first end effector</p>
+        <div id="robotcell-root"></div>
+      </div>
+    </section>
+
+    <!-- Order Server Diagram -->
+    <section id="diagram-orderserver" class="diagram-section">
+      <div class="diagram-container">
+        <h2 class="diagram-title">Order Server Architecture</h2>
+        <p class="diagram-subtitle">Batch optimization • Print file generation • Cell orchestration</p>
+        <div id="orderserver-root"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 40px 24px; border-top: 1px solid #1f2937; color: #6b7280; font-size: 12px;">
+      <p>Le Parfum.ai — Automated Fulfillment Operations Feasibility Study</p>
+      <p>CONFIDENTIAL • December 2024</p>
+    </footer>
+  </main>
+
+  <script type="text/babel">
+    // FLOOR PLAN COMPONENT
+    const FloorPlan = () => {
+      const [selectedZone, setSelectedZone] = React.useState(null);
+      const [showFlow, setShowFlow] = React.useState(true);
+      const zones = {
+        bulk: { name: 'Zone 1: Bulk Storage & Pre-Bottling', sqft: '2,400 sq ft', color: '#1a365d', equipment: ['Climate-controlled barrel storage (24 capacity)', 'Automated barrel tapping stations (3)', 'High-speed filling lines (3)', 'Capping stations'], flow: 'IFF barrels arrive → stored → tapped → bottles filled → capped → conveyed to buffer' },
+        buffer: { name: 'Zone 2: SKU Buffer Storage', sqft: '1,800 sq ft', color: '#2c5282', equipment: ['Vertical Lift Modules (VLMs) - 4 units', '200+ SKU positions', 'Velocity-based slotting', 'Barcode/RFID tracking'], flow: 'Filled bottles inducted → sorted by SKU → stored in VLMs → picked by robot arms' },
+        picking: { name: 'Zone 3: Robotic Pick & Pack', sqft: '2,800 sq ft', color: '#2b6cb0', equipment: ['Linear rail system (20m)', 'Robot arms (4 × UR10e)', 'SKU shelving (both sides)', 'EVA insert conveyor', 'Vision-guided picking'], flow: 'Order server dispatches batch → robots pick 3 bottles → place in EVA inserts → staged in framework' },
+        bottlePrint: { name: 'Zone 4: Bottle UV Printing', sqft: '1,600 sq ft', color: '#3182ce', equipment: ['Large-bed UV printers (4 units)', 'Insert framework fixtures', 'Automated loading/unloading', 'Ventilation system'], flow: 'Framework loaded → 10-min print cycle → bottles personalized → framework exits to assembly' },
+        boxMaking: { name: 'Zone 5: Box Manufacturing', sqft: '2,200 sq ft', color: '#4a5568', equipment: ['MC 92 rigid box machine', 'Space for second machine', 'Raw material storage', 'Box accumulation conveyor'], flow: 'Raw materials fed → boxes constructed → conveyed to box printer' },
+        boxPrint: { name: 'Zone 6: Box UV Printing', sqft: '1,000 sq ft', color: '#718096', equipment: ['Large-format UV printer', 'Box staging conveyor', 'Print file synchronization'], flow: 'Boxes received → lids printed → staged in batch sequence' },
+        assembly: { name: 'Zone 7: Final Assembly & QC', sqft: '1,400 sq ft', color: '#44337a', equipment: ['Insert-to-box placement', 'Vision QC system', 'Box sealing machine', 'Label applicator'], flow: 'Printed inserts + boxes merged → insert placed → vision QC → sealed → labeled' },
+        shipping: { name: 'Zone 8: Shipping & Staging', sqft: '800 sq ft', color: '#553c9a', equipment: ['Carrier sortation lanes (4)', 'Pallet staging area', 'Outbound dock door'], flow: 'Completed orders sorted by carrier → palletized → staged for pickup' }
+      };
+      return (
+        <div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '16px' }}>
+            <button onClick={() => setShowFlow(!showFlow)} style={{ background: showFlow ? '#f59e0b' : '#1f2937', color: showFlow ? '#1a202c' : '#9ca3af', border: 'none', padding: '10px 20px', borderRadius: '6px', fontSize: '13px', fontWeight: '600', cursor: 'pointer' }}>{showFlow ? '● FLOW VISIBLE' : '○ SHOW FLOW'}</button>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '24px' }}>
+            <div style={{ background: '#0a0a0f', borderRadius: '12px', padding: '20px', border: '1px solid #1f2937' }}>
+              <svg viewBox="0 0 700 500" style={{ width: '100%', height: 'auto' }}>
+                <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1f2937" strokeWidth="0.5" /></pattern><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b" /></marker></defs>
+                <rect width="700" height="500" fill="url(#grid)" />
+                <rect x="20" y="20" width="660" height="460" fill="none" stroke="#374151" strokeWidth="2" />
+                <rect x="20" y="60" width="10" height="60" fill="#1f2937" stroke="#374151" /><text x="8" y="95" fill="#6b7280" fontSize="8" transform="rotate(-90, 8, 95)">RECEIVING</text>
+                <rect x="670" y="380" width="10" height="60" fill="#1f2937" stroke="#374151" /><text x="692" y="415" fill="#6b7280" fontSize="8" transform="rotate(90, 692, 415)">SHIPPING</text>
+                <g onClick={() => setSelectedZone('bulk')} style={{ cursor: 'pointer' }}><rect x="30" y="30" width="200" height="140" fill={selectedZone === 'bulk' ? '#2c5282' : zones.bulk.color} stroke={selectedZone === 'bulk' ? '#63b3ed' : '#374151'} strokeWidth={selectedZone === 'bulk' ? 3 : 1} rx="4" /><text x="130" y="55" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 1</text><text x="130" y="70" fill="#93c5fd" fontSize="9" textAnchor="middle">Bulk Storage</text><text x="130" y="82" fill="#93c5fd" fontSize="9" textAnchor="middle">& Pre-Bottling</text></g>
+                <g onClick={() => setSelectedZone('buffer')} style={{ cursor: 'pointer' }}><rect x="30" y="180" width="120" height="160" fill={selectedZone === 'buffer' ? '#3182ce' : zones.buffer.color} stroke={selectedZone === 'buffer' ? '#63b3ed' : '#374151'} strokeWidth={selectedZone === 'buffer' ? 3 : 1} rx="4" /><text x="90" y="205" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 2</text><text x="90" y="220" fill="#93c5fd" fontSize="9" textAnchor="middle">SKU Buffer</text></g>
+                <g onClick={() => setSelectedZone('picking')} style={{ cursor: 'pointer' }}><rect x="160" y="180" width="240" height="160" fill={selectedZone === 'picking' ? '#3182ce' : zones.picking.color} stroke={selectedZone === 'picking' ? '#63b3ed' : '#374151'} strokeWidth={selectedZone === 'picking' ? 3 : 1} rx="4" /><text x="280" y="200" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 3</text><text x="280" y="215" fill="#93c5fd" fontSize="9" textAnchor="middle">Robotic Pick & Pack</text><rect x="175" y="260" width="210" height="8" fill="#374151" rx="4" /><circle cx="210" cy="264" r="10" fill="#22d3ee" stroke="#0891b2" strokeWidth="2" /><circle cx="260" cy="264" r="10" fill="#22d3ee" stroke="#0891b2" strokeWidth="2" /><circle cx="310" cy="264" r="10" fill="#22d3ee" stroke="#0891b2" strokeWidth="2" /><circle cx="360" cy="264" r="10" fill="#22d3ee" stroke="#0891b2" strokeWidth="2" /></g>
+                <g onClick={() => setSelectedZone('bottlePrint')} style={{ cursor: 'pointer' }}><rect x="410" y="180" width="130" height="160" fill={selectedZone === 'bottlePrint' ? '#4299e1' : zones.bottlePrint.color} stroke={selectedZone === 'bottlePrint' ? '#63b3ed' : '#374151'} strokeWidth={selectedZone === 'bottlePrint' ? 3 : 1} rx="4" /><text x="475" y="200" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 4</text><text x="475" y="215" fill="#93c5fd" fontSize="9" textAnchor="middle">Bottle UV Print</text></g>
+                <g onClick={() => setSelectedZone('boxMaking')} style={{ cursor: 'pointer' }}><rect x="240" y="30" width="200" height="140" fill={selectedZone === 'boxMaking' ? '#718096' : zones.boxMaking.color} stroke={selectedZone === 'boxMaking' ? '#a0aec0' : '#374151'} strokeWidth={selectedZone === 'boxMaking' ? 3 : 1} rx="4" /><text x="340" y="55" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 5</text><text x="340" y="70" fill="#a0aec0" fontSize="9" textAnchor="middle">Box Manufacturing</text></g>
+                <g onClick={() => setSelectedZone('boxPrint')} style={{ cursor: 'pointer' }}><rect x="450" y="30" width="100" height="140" fill={selectedZone === 'boxPrint' ? '#a0aec0' : zones.boxPrint.color} stroke={selectedZone === 'boxPrint' ? '#cbd5e0' : '#374151'} strokeWidth={selectedZone === 'boxPrint' ? 3 : 1} rx="4" /><text x="500" y="55" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 6</text><text x="500" y="70" fill="#a0aec0" fontSize="9" textAnchor="middle">Box UV Print</text></g>
+                <g onClick={() => setSelectedZone('assembly')} style={{ cursor: 'pointer' }}><rect x="550" y="180" width="120" height="160" fill={selectedZone === 'assembly' ? '#6b46c1' : zones.assembly.color} stroke={selectedZone === 'assembly' ? '#9f7aea' : '#374151'} strokeWidth={selectedZone === 'assembly' ? 3 : 1} rx="4" /><text x="610" y="200" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 7</text><text x="610" y="215" fill="#a78bfa" fontSize="9" textAnchor="middle">Assembly & QC</text></g>
+                <g onClick={() => setSelectedZone('shipping')} style={{ cursor: 'pointer' }}><rect x="550" y="350" width="120" height="120" fill={selectedZone === 'shipping' ? '#805ad5' : zones.shipping.color} stroke={selectedZone === 'shipping' ? '#b794f4' : '#374151'} strokeWidth={selectedZone === 'shipping' ? 3 : 1} rx="4" /><text x="610" y="375" fill="#e2e8f0" fontSize="11" fontWeight="600" textAnchor="middle">ZONE 8</text><text x="610" y="390" fill="#a78bfa" fontSize="9" textAnchor="middle">Shipping</text></g>
+                <rect x="30" y="350" width="120" height="120" fill="#1f2937" stroke="#ef4444" strokeWidth="1" strokeDasharray="4,2" rx="4" /><text x="90" y="405" fill="#fca5a5" fontSize="10" fontWeight="600" textAnchor="middle">REWORK</text>
+                <rect x="160" y="350" width="230" height="120" fill="#0f172a" stroke="#374151" strokeWidth="1" rx="4" /><text x="275" y="410" fill="#6b7280" fontSize="11" fontWeight="500" textAnchor="middle">WIP BUFFER AREA</text>
+                <rect x="560" y="30" width="110" height="80" fill="#0f172a" stroke="#10b981" strokeWidth="1" rx="4" /><text x="615" y="55" fill="#10b981" fontSize="10" fontWeight="600" textAnchor="middle">ORDER SERVER</text>
+                {showFlow && <g><line x1="30" y1="90" x2="50" y2="90" stroke="#f59e0b" strokeWidth="3" strokeDasharray="8,4" markerEnd="url(#arrowhead)" opacity="0.8" /><line x1="150" y1="260" x2="175" y2="260" stroke="#f59e0b" strokeWidth="3" strokeDasharray="8,4" markerEnd="url(#arrowhead)" opacity="0.8" /><line x1="400" y1="260" x2="410" y2="260" stroke="#f59e0b" strokeWidth="3" strokeDasharray="8,4" markerEnd="url(#arrowhead)" opacity="0.8" /><line x1="540" y1="260" x2="550" y2="260" stroke="#f59e0b" strokeWidth="3" strokeDasharray="8,4" markerEnd="url(#arrowhead)" opacity="0.8" /><line x1="610" y1="340" x2="610" y2="350" stroke="#f59e0b" strokeWidth="3" strokeDasharray="8,4" markerEnd="url(#arrowhead)" opacity="0.8" /></g>}
+              </svg>
+            </div>
+            <div style={{ background: '#0a0a0f', borderRadius: '12px', padding: '20px', border: '1px solid #1f2937', height: 'fit-content' }}>
+              {selectedZone ? (
+                <div><div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}><div style={{ width: '16px', height: '16px', borderRadius: '4px', background: zones[selectedZone].color }} /><h3 style={{ fontSize: '15px', fontWeight: '700', margin: 0, color: '#fff' }}>{zones[selectedZone].name}</h3></div><div style={{ background: '#1f2937', borderRadius: '6px', padding: '10px 14px', marginBottom: '16px' }}><span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '20px', color: '#f59e0b', fontWeight: '700' }}>{zones[selectedZone].sqft}</span></div><h4 style={{ fontSize: '11px', fontWeight: '600', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '1px', margin: '0 0 10px 0' }}>Equipment</h4><ul style={{ margin: '0 0 20px 0', padding: '0 0 0 16px', color: '#e2e8f0', fontSize: '13px', lineHeight: '1.7' }}>{zones[selectedZone].equipment.map((item, i) => <li key={i} style={{ marginBottom: '4px' }}>{item}</li>)}</ul><h4 style={{ fontSize: '11px', fontWeight: '600', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '1px', margin: '0 0 10px 0' }}>Process Flow</h4><p style={{ margin: 0, color: '#9ca3af', fontSize: '13px', lineHeight: '1.6', fontStyle: 'italic' }}>{zones[selectedZone].flow}</p></div>
+              ) : (
+                <div><h3 style={{ fontSize: '15px', fontWeight: '700', margin: '0 0 12px 0', color: '#fff' }}>Facility Overview</h3><p style={{ color: '#6b7280', fontSize: '13px', margin: '0 0 16px 0' }}>Click any zone to see details.</p><div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>{Object.entries(zones).map(([key, zone]) => (<div key={key} onClick={() => setSelectedZone(key)} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '4px', cursor: 'pointer' }}><div style={{ width: '10px', height: '10px', borderRadius: '2px', background: zone.color, flexShrink: 0 }} /><span style={{ color: '#e2e8f0', fontSize: '12px', flex: 1 }}>{zone.name.split(':')[1]?.trim()}</span><span style={{ color: '#6b7280', fontSize: '11px', fontFamily: "'JetBrains Mono', monospace" }}>{zone.sqft}</span></div>))}</div></div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // ROBOT CELL COMPONENT
+    const RobotCell = () => {
+      const cycleBreakdown = [{ step: 'Rail travel to SKU', avg: 2.0 }, { step: 'Vision locate', avg: 0.1 }, { step: 'Approach + seal', avg: 0.7 }, { step: 'Vacuum confirm', avg: 0.1 }, { step: 'Retract', avg: 0.4 }, { step: 'Rail travel to insert', avg: 1.5 }, { step: 'Place in insert', avg: 0.5 }, { step: 'Release + verify', avg: 0.5 }];
+      const total = cycleBreakdown.reduce((s, i) => s + i.avg, 0);
+      return (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: '24px' }}>
+          <div style={{ background: '#0a0a0f', borderRadius: '12px', border: '1px solid #1f2937', padding: '20px' }}>
+            <svg viewBox="0 0 800 320" style={{ width: '100%', height: 'auto' }}>
+              <defs><pattern id="techGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1f2937" strokeWidth="0.5" /></pattern><radialGradient id="suctionGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#22d3ee" stopOpacity="0.8" /><stop offset="100%" stopColor="#0891b2" stopOpacity="0.3" /></radialGradient></defs>
+              <rect width="800" height="320" fill="url(#techGrid)" />
+              <rect x="40" y="20" width="720" height="280" fill="none" stroke="#374151" strokeWidth="2" strokeDasharray="10,5" />
+              <line x1="40" y1="8" x2="760" y2="8" stroke="#6b7280" strokeWidth="1" /><text x="400" y="5" fill="#6b7280" fontSize="10" textAnchor="middle" fontFamily="JetBrains Mono">20,000mm (20m)</text>
+              <rect x="60" y="40" width="680" height="60" fill="#1e3a5f" stroke="#2563eb" strokeWidth="1" rx="4" /><text x="400" y="65" fill="#93c5fd" fontSize="11" textAnchor="middle" fontWeight="600">UPPER SKU SHELVING — 100-120 positions</text>
+              <rect x="60" y="145" width="680" height="20" fill="#374151" stroke="#6b7280" strokeWidth="1" rx="4" /><text x="400" y="160" fill="#d1d5db" fontSize="9" textAnchor="middle" fontWeight="600">LINEAR RAIL</text>
+              {[0, 1, 2, 3].map(i => (<g key={i}><rect x={130 + i * 160} y="140" width="40" height="30" fill="#1f2937" stroke="#374151" strokeWidth="1" rx="4" /><circle cx={150 + i * 160} cy="155" r="50" fill="none" stroke="#0891b2" strokeWidth="1" strokeDasharray="4,4" opacity="0.4" /><circle cx={150 + i * 160} cy="155" r="14" fill="url(#suctionGlow)" stroke="#22d3ee" strokeWidth="2" /><circle cx={150 + i * 160} cy="155" r="5" fill="#fff" /><text x={150 + i * 160} y="180" fill="#22d3ee" fontSize="8" textAnchor="middle" fontWeight="600">R{i + 1}</text></g>))}
+              <rect x="60" y="210" width="680" height="60" fill="#1e3a5f" stroke="#2563eb" strokeWidth="1" rx="4" /><text x="400" y="235" fill="#93c5fd" fontSize="11" textAnchor="middle" fontWeight="600">LOWER SKU SHELVING — 100-120 positions</text>
+              <rect x="60" y="280" width="600" height="15" fill="#1f2937" stroke="#10b981" strokeWidth="1" rx="3" />{[0, 1, 2, 3].map(i => (<rect key={i} x={120 + i * 140} y="283" width="50" height="9" fill="#064e3b" stroke="#10b981" strokeWidth="1" rx="2" />))}<text x="330" y="305" fill="#6ee7b7" fontSize="9" textAnchor="middle">EVA INSERT CONVEYOR</text>
+              <rect x="680" y="275" width="80" height="25" fill="#1f2937" stroke="#8b5cf6" strokeWidth="1" rx="4" /><text x="720" y="292" fill="#a78bfa" fontSize="8" textAnchor="middle">FRAMEWORK</text>
+            </svg>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ background: '#0a0a0f', borderRadius: '12px', border: '1px solid #1f2937', padding: '20px' }}>
+              <h3 style={{ fontSize: '15px', fontWeight: '700', margin: '0 0 4px 0', color: '#fff' }}>Suction Pick Cycle</h3><p style={{ fontSize: '10px', color: '#22d3ee', margin: '0 0 16px 0' }}>~10% faster than gripper</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '16px' }}>{cycleBreakdown.map((item, i) => (<div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}><div style={{ width: `${(item.avg / total) * 100}px`, height: '14px', background: 'linear-gradient(90deg, #0891b2, #22d3ee)', borderRadius: '3px', minWidth: '6px' }} /><span style={{ color: '#9ca3af', fontSize: '9px', flex: 1 }}>{item.step}</span><span style={{ color: '#fff', fontSize: '9px', fontFamily: "'JetBrains Mono', monospace" }}>{item.avg}s</span></div>))}</div>
+              <div style={{ background: '#164e63', borderRadius: '6px', padding: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid #0891b2' }}><span style={{ color: '#a5f3fc', fontSize: '11px' }}>Total per bottle:</span><span style={{ color: '#22d3ee', fontSize: '18px', fontWeight: '700', fontFamily: "'JetBrains Mono', monospace" }}>~{total.toFixed(1)}s</span></div>
+            </div>
+            <div style={{ background: 'linear-gradient(135deg, #164e63 0%, #0e7490 100%)', borderRadius: '12px', border: '1px solid #22d3ee', padding: '20px' }}>
+              <h3 style={{ fontSize: '13px', fontWeight: '700', color: '#a5f3fc', margin: '0 0 12px 0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Daily Capacity</h3>
+              <div style={{ fontSize: '36px', fontWeight: '700', fontFamily: "'JetBrains Mono', monospace", marginBottom: '4px', color: '#fff' }}>12,800+</div>
+              <div style={{ color: '#67e8f9', fontSize: '12px', marginBottom: '16px' }}>orders @ 16-hour operation</div>
+              <div style={{ display: 'flex', gap: '12px' }}><div style={{ flex: 1, textAlign: 'center' }}><div style={{ fontSize: '18px', fontWeight: '700', fontFamily: "'JetBrains Mono', monospace", color: '#fff' }}>38K</div><div style={{ color: '#0e7490', fontSize: '9px' }}>bottles/day</div></div><div style={{ flex: 1, textAlign: 'center' }}><div style={{ fontSize: '18px', fontWeight: '700', fontFamily: "'JetBrains Mono', monospace", color: '#fff' }}>800</div><div style={{ color: '#0e7490', fontSize: '9px' }}>orders/hr</div></div></div>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    // ORDER SERVER COMPONENT
+    const OrderServer = () => {
+      const [activeTab, setActiveTab] = React.useState('architecture');
+      const batchingRules = [{ rule: 'SKU Availability', weight: 'Critical', desc: 'All 3 bottles must be in buffer' }, { rule: 'Insert Availability', weight: 'Critical', desc: 'Matching EVA insert must be in stock' }, { rule: 'Ship Date Priority', weight: 'High', desc: 'Earlier ship-by dates get priority' }, { rule: 'Size Homogeneity', weight: 'High', desc: 'Prefer same bottle size config' }, { rule: 'Fill Threshold', weight: 'High', desc: 'Release at 80% or 2hr timeout' }, { rule: 'Carrier Grouping', weight: 'Medium', desc: 'Group by carrier when possible' }];
+      return (
+        <div>
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', justifyContent: 'center' }}>{['architecture', 'batching'].map(tab => (<button key={tab} onClick={() => setActiveTab(tab)} style={{ background: activeTab === tab ? '#10b981' : '#1f2937', color: activeTab === tab ? '#fff' : '#9ca3af', border: 'none', padding: '10px 20px', borderRadius: '6px', fontSize: '12px', fontWeight: '600', cursor: 'pointer', textTransform: 'uppercase' }}>{tab === 'architecture' ? 'System Architecture' : 'Batching Algorithm'}</button>))}</div>
+          {activeTab === 'architecture' && (
+            <div style={{ background: '#0a0a0f', borderRadius: '12px', border: '1px solid #1f2937', padding: '20px' }}>
+              <svg viewBox="0 0 800 420" style={{ width: '100%', height: 'auto' }}>
+                <defs><pattern id="archGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1f2937" strokeWidth="0.5" /></pattern><marker id="arrowHead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#10b981" /></marker></defs>
+                <rect width="800" height="420" fill="url(#archGrid)" />
+                <text x="300" y="25" fill="#6b7280" fontSize="10" textAnchor="middle" fontWeight="600">EXTERNAL SYSTEMS</text>
+                <rect x="80" y="35" width="90" height="35" fill="#1f2937" stroke="#96bf48" strokeWidth="2" rx="6" /><text x="125" y="58" fill="#96bf48" fontSize="10" textAnchor="middle" fontWeight="600">Shopify</text>
+                <rect x="180" y="35" width="90" height="35" fill="#1f2937" stroke="#ff7a59" strokeWidth="2" rx="6" /><text x="225" y="58" fill="#ff7a59" fontSize="10" textAnchor="middle" fontWeight="600">HubSpot</text>
+                <rect x="280" y="35" width="90" height="35" fill="#1f2937" stroke="#3b82f6" strokeWidth="2" rx="6" /><text x="325" y="58" fill="#3b82f6" fontSize="10" textAnchor="middle" fontWeight="600">Direct API</text>
+                <rect x="440" y="35" width="90" height="35" fill="#1f2937" stroke="#f59e0b" strokeWidth="2" rx="6" /><text x="485" y="58" fill="#f59e0b" fontSize="10" textAnchor="middle" fontWeight="600">Carriers</text>
+                <rect x="60" y="90" width="260" height="45" fill="#1f2937" stroke="#374151" strokeWidth="1" rx="8" /><text x="190" y="112" fill="#fff" fontSize="11" textAnchor="middle" fontWeight="600">ORDER INGESTION SERVICE</text><text x="190" y="125" fill="#9ca3af" fontSize="9" textAnchor="middle">Validation • Normalization</text>
+                <rect x="340" y="90" width="160" height="45" fill="#1f2937" stroke="#374151" strokeWidth="1" rx="8" /><text x="420" y="112" fill="#fff" fontSize="11" textAnchor="middle" fontWeight="600">INVENTORY MANAGER</text><text x="420" y="125" fill="#9ca3af" fontSize="9" textAnchor="middle">SKU tracking • Reservations</text>
+                <ellipse cx="590" cy="112" rx="45" ry="18" fill="#1f2937" stroke="#10b981" strokeWidth="2" /><rect x="545" y="112" width="90" height="22" fill="#1f2937" stroke="#10b981" strokeWidth="2" /><ellipse cx="590" cy="134" rx="45" ry="18" fill="#1f2937" stroke="#10b981" strokeWidth="2" /><text x="590" y="128" fill="#10b981" fontSize="9" textAnchor="middle" fontWeight="600">PostgreSQL</text>
+                <rect x="140" y="155" width="280" height="55" fill="#0f172a" stroke="#10b981" strokeWidth="2" rx="8" /><text x="280" y="178" fill="#10b981" fontSize="13" textAnchor="middle" fontWeight="700">BATCH OPTIMIZER</text><text x="280" y="193" fill="#6ee7b7" fontSize="9" textAnchor="middle">Order grouping • Size optimization • SLA management</text>
+                <rect x="450" y="160" width="150" height="40" fill="#1f2937" stroke="#8b5cf6" strokeWidth="1" rx="8" /><text x="525" y="183" fill="#fff" fontSize="11" textAnchor="middle" fontWeight="600">PRINT FILE GEN</text>
+                <line x1="190" y1="135" x2="230" y2="155" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrowHead)" />
+                <line x1="420" y1="135" x2="380" y2="155" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrowHead)" />
+                <line x1="420" y1="180" x2="450" y2="180" stroke="#8b5cf6" strokeWidth="1" markerEnd="url(#arrowHead)" />
+                <rect x="60" y="235" width="170" height="50" fill="#1f2937" stroke="#f59e0b" strokeWidth="1" rx="8" /><text x="145" y="258" fill="#fff" fontSize="11" textAnchor="middle" fontWeight="600">CELL CONTROLLER</text><text x="145" y="273" fill="#f59e0b" fontSize="9" textAnchor="middle">OPC-UA • Real-time</text>
+                <rect x="40" y="300" width="210" height="75" fill="none" stroke="#f59e0b" strokeWidth="1" strokeDasharray="6,3" rx="8" /><text x="145" y="318" fill="#f59e0b" fontSize="9" textAnchor="middle" fontWeight="600">FACTORY FLOOR</text>{[0, 1, 2, 3].map(i => (<circle key={i} cx={65 + i * 48} cy="350" r="14" fill="#1f2937" stroke="#22d3ee" strokeWidth="1" />))}{[0, 1, 2, 3].map(i => (<text key={i} x={65 + i * 48} y="354" fill="#22d3ee" fontSize="8" textAnchor="middle">R{i+1}</text>))}
+                <line x1="230" y1="210" x2="165" y2="235" stroke="#f59e0b" strokeWidth="1" markerEnd="url(#arrowHead)" />
+                <rect x="270" y="235" width="140" height="45" fill="#1f2937" stroke="#7c3aed" strokeWidth="1" rx="8" /><text x="340" y="257" fill="#fff" fontSize="11" textAnchor="middle" fontWeight="600">VISION QC</text><text x="340" y="270" fill="#9ca3af" fontSize="9" textAnchor="middle">ML validation</text>
+                <rect x="270" y="295" width="140" height="35" fill="#1f2937" stroke="#ef4444" strokeWidth="1" rx="8" /><text x="340" y="317" fill="#fff" fontSize="11" textAnchor="middle" fontWeight="600">EXCEPTION HANDLER</text>
+                <line x1="340" y1="280" x2="340" y2="295" stroke="#ef4444" strokeWidth="1" markerEnd="url(#arrowHead)" />
+                <rect x="440" y="235" width="150" height="45" fill="#1f2937" stroke="#f59e0b" strokeWidth="1" rx="8" /><text x="515" y="257" fill="#fff" fontSize="11" textAnchor="middle" fontWeight="600">SHIPPING</text><text x="515" y="270" fill="#9ca3af" fontSize="9" textAnchor="middle">Labels • Manifests</text>
+                <line x1="410" y1="257" x2="440" y2="257" stroke="#10b981" strokeWidth="1" markerEnd="url(#arrowHead)" />
+              </svg>
+            </div>
+          )}
+          {activeTab === 'batching' && (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+              <div style={{ background: '#0a0a0f', borderRadius: '12px', border: '1px solid #1f2937', padding: '20px' }}>
+                <h3 style={{ fontSize: '15px', fontWeight: '700', margin: '0 0 16px 0', color: '#fff' }}>Batching Algorithm Flow</h3>
+                <svg viewBox="0 0 380 440" style={{ width: '100%', height: 'auto' }}>
+                  <defs><marker id="flowArrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#10b981" /></marker></defs>
+                  <ellipse cx="190" cy="25" rx="55" ry="18" fill="#1f2937" stroke="#10b981" strokeWidth="2" /><text x="190" y="30" fill="#10b981" fontSize="10" textAnchor="middle" fontWeight="600">ORDER ARRIVES</text>
+                  <line x1="190" y1="43" x2="190" y2="60" stroke="#10b981" strokeWidth="2" markerEnd="url(#flowArrow)" />
+                  <rect x="110" y="65" width="160" height="30" fill="#1f2937" stroke="#3b82f6" strokeWidth="1" rx="4" /><text x="190" y="85" fill="#93c5fd" fontSize="10" textAnchor="middle">Validate order data</text>
+                  <line x1="190" y1="95" x2="190" y2="112" stroke="#10b981" strokeWidth="2" markerEnd="url(#flowArrow)" />
+                  <polygon points="190,117 255,145 190,173 125,145" fill="#1f2937" stroke="#f59e0b" strokeWidth="1" /><text x="190" y="142" fill="#fcd34d" fontSize="9" textAnchor="middle">All 3 SKUs</text><text x="190" y="153" fill="#fcd34d" fontSize="9" textAnchor="middle">available?</text>
+                  <line x1="125" y1="145" x2="70" y2="145" stroke="#ef4444" strokeWidth="1" /><rect x="30" y="130" width="55" height="25" fill="#1f2937" stroke="#ef4444" strokeWidth="1" rx="4" /><text x="57" y="147" fill="#fca5a5" fontSize="8" textAnchor="middle">Hold queue</text>
+                  <line x1="190" y1="173" x2="190" y2="190" stroke="#10b981" strokeWidth="2" markerEnd="url(#flowArrow)" /><text x="203" y="186" fill="#10b981" fontSize="8">YES</text>
+                  <rect x="95" y="195" width="190" height="30" fill="#1f2937" stroke="#8b5cf6" strokeWidth="1" rx="4" /><text x="190" y="215" fill="#c4b5fd" fontSize="10" textAnchor="middle">Find open batch matching size</text>
+                  <line x1="190" y1="225" x2="190" y2="242" stroke="#10b981" strokeWidth="2" markerEnd="url(#flowArrow)" />
+                  <polygon points="190,247 250,272 190,297 130,272" fill="#1f2937" stroke="#f59e0b" strokeWidth="1" /><text x="190" y="275" fill="#fcd34d" fontSize="9" textAnchor="middle">Batch found?</text>
+                  <line x1="250" y1="272" x2="295" y2="272" stroke="#10b981" strokeWidth="1" /><line x1="295" y1="272" x2="295" y2="310" stroke="#10b981" strokeWidth="1" /><line x1="295" y1="310" x2="260" y2="310" stroke="#10b981" strokeWidth="1" markerEnd="url(#flowArrow)" /><rect x="275" y="282" width="55" height="22" fill="#1f2937" stroke="#10b981" strokeWidth="1" rx="4" /><text x="302" y="297" fill="#6ee7b7" fontSize="8" textAnchor="middle">Create new</text>
+                  <line x1="190" y1="297" x2="190" y2="314" stroke="#10b981" strokeWidth="2" markerEnd="url(#flowArrow)" />
+                  <rect x="110" y="319" width="160" height="30" fill="#064e3b" stroke="#10b981" strokeWidth="2" rx="4" /><text x="190" y="339" fill="#6ee7b7" fontSize="10" textAnchor="middle" fontWeight="600">Assign to batch</text>
+                  <line x1="190" y1="349" x2="190" y2="366" stroke="#10b981" strokeWidth="2" markerEnd="url(#flowArrow)" />
+                  <rect x="95" y="371" width="190" height="35" fill="#1f2937" stroke="#22d3ee" strokeWidth="2" rx="4" /><text x="190" y="389" fill="#22d3ee" fontSize="10" textAnchor="middle" fontWeight="600">RELEASE BATCH</text><text x="190" y="401" fill="#67e8f9" fontSize="8" textAnchor="middle">Generate pick list + print files</text>
+                </svg>
+              </div>
+              <div style={{ background: '#0a0a0f', borderRadius: '12px', border: '1px solid #1f2937', padding: '20px' }}>
+                <h3 style={{ fontSize: '15px', fontWeight: '700', margin: '0 0 16px 0', color: '#fff' }}>Batching Rules & Priorities</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>{batchingRules.map((rule, i) => (<div key={i} style={{ background: '#1f2937', borderRadius: '6px', padding: '12px', borderLeft: `3px solid ${rule.weight === 'Critical' ? '#ef4444' : rule.weight === 'High' ? '#f59e0b' : '#3b82f6'}` }}><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}><span style={{ color: '#fff', fontSize: '12px', fontWeight: '600' }}>{rule.rule}</span><span style={{ fontSize: '9px', padding: '2px 8px', borderRadius: '10px', background: rule.weight === 'Critical' ? '#7f1d1d' : rule.weight === 'High' ? '#78350f' : '#1e3a5f', color: rule.weight === 'Critical' ? '#fca5a5' : rule.weight === 'High' ? '#fcd34d' : '#93c5fd' }}>{rule.weight}</span></div><p style={{ color: '#9ca3af', fontSize: '11px', margin: 0 }}>{rule.desc}</p></div>))}</div>
+                <div style={{ marginTop: '16px', background: '#0f172a', borderRadius: '6px', padding: '14px', border: '1px solid #1e3a5f' }}><h4 style={{ color: '#22d3ee', fontSize: '11px', margin: '0 0 10px 0', fontWeight: '600' }}>CONFIGURABLE PARAMETERS</h4><div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>{[{ param: 'Batch size', value: '20-30' }, { param: 'Fill threshold', value: '80%' }, { param: 'Max wait', value: '2 hours' }, { param: 'Priority boost', value: '+10/hr' }].map((item, i) => (<div key={i} style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: '#6b7280', fontSize: '10px' }}>{item.param}:</span><span style={{ color: '#fff', fontSize: '10px', fontFamily: "'JetBrains Mono', monospace" }}>{item.value}</span></div>))}</div></div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    // Render
+    ReactDOM.render(<FloorPlan />, document.getElementById('floorplan-root'));
+    ReactDOM.render(<RobotCell />, document.getElementById('robotcell-root'));
+    ReactDOM.render(<OrderServer />, document.getElementById('orderserver-root'));
+  </script>
+</body>
+</html>
+
